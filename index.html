@@ -1,0 +1,1854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SWE Job Search Playbook — 2025</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap');
+
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --card: #16161f;
+    --border: #22222e;
+    --accent: #6ee7b7;
+    --accent2: #818cf8;
+    --accent3: #f472b6;
+    --accent4: #fb923c;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --dim: #334155;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Lora', Georgia, serif;
+    font-size: 16px;
+    line-height: 1.75;
+    overflow-x: hidden;
+  }
+
+  /* NOISE TEXTURE */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,10,15,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    height: 56px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  nav::-webkit-scrollbar { display: none; }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 0.95rem;
+    color: var(--accent);
+    white-space: nowrap;
+    letter-spacing: -0.02em;
+  }
+
+  nav a {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.2s;
+  }
+  nav a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    padding: 7rem 2rem 5rem;
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 0.3rem 0.9rem;
+    border-radius: 100px;
+    margin-bottom: 2rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: #fff;
+    animation: fadeUp 0.6s 0.1s ease both;
+    margin-bottom: 1.5rem;
+  }
+
+  h1 span.g1 { color: var(--accent); }
+  h1 span.g2 { color: var(--accent2); }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--muted);
+    max-width: 580px;
+    margin: 0 auto 3rem;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+
+  .stat { text-align: center; }
+  .stat-n {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    color: #fff;
+  }
+  .stat-l {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* SECTIONS */
+  .section {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+    border-top: 1px solid var(--border);
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .section-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--accent2);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 0.75rem;
+  }
+
+  h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.03em;
+    margin-bottom: 1rem;
+  }
+
+  h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #fff;
+    margin: 2rem 0 0.75rem;
+    letter-spacing: -0.02em;
+  }
+
+  p { color: var(--muted); margin-bottom: 0.9rem; }
+
+  /* CARDS */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: border-color 0.25s, transform 0.25s;
+  }
+  .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+  .card-icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .card h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.4rem;
+  }
+
+  .card p { font-size: 0.85rem; margin: 0; }
+
+  .card-link {
+    display: inline-block;
+    margin-top: 0.8rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .card-link:hover { text-decoration: underline; }
+
+  /* TEMPLATE BOX */
+  .template-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin: 1.5rem 0;
+    overflow: hidden;
+  }
+
+  .template-header {
+    background: var(--card);
+    padding: 0.75rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .template-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .template-body {
+    padding: 1.5rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    line-height: 1.8;
+    color: #94a3b8;
+    white-space: pre-wrap;
+  }
+
+  .template-body .tvar {
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .template-body .tstrong {
+    color: #fff;
+    font-weight: 500;
+  }
+
+  /* AI GENERATOR */
+  .ai-box {
+    background: var(--card);
+    border: 1px solid var(--accent2);
+    border-radius: 16px;
+    padding: 2rem;
+    margin: 2rem 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ai-box::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 180px; height: 180px;
+    background: radial-gradient(circle, rgba(129,140,248,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .ai-box h3 {
+    color: var(--accent2);
+    margin-top: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .ai-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 1.25rem 0;
+  }
+
+  @media (max-width: 600px) { .ai-controls { grid-template-columns: 1fr; } }
+
+  .ai-field label {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.4rem;
+  }
+
+  .ai-field input,
+  .ai-field select,
+  .ai-field textarea {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.6rem 0.9rem;
+    color: var(--text);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    outline: none;
+    transition: border-color 0.2s;
+    resize: vertical;
+  }
+
+  .ai-field input:focus,
+  .ai-field select:focus,
+  .ai-field textarea:focus {
+    border-color: var(--accent2);
+  }
+
+  .ai-field select option { background: var(--card); }
+
+  .ai-field.full { grid-column: 1 / -1; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.7rem 1.5rem;
+    border-radius: 8px;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+  }
+
+  .btn-primary {
+    background: var(--accent2);
+    color: #0a0a1a;
+  }
+  .btn-primary:hover { background: #a5b4fc; transform: translateY(-1px); }
+  .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+  .btn-accent {
+    background: var(--accent);
+    color: #0a0a1a;
+  }
+  .btn-accent:hover { background: #a7f3d0; }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border);
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  .btn-copy {
+    background: transparent;
+    border: 1px solid var(--dim);
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-copy:hover { border-color: var(--accent); color: var(--accent); }
+
+  .ai-result {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem;
+    margin-top: 1.25rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    line-height: 1.8;
+    color: #94a3b8;
+    white-space: pre-wrap;
+    min-height: 80px;
+    display: none;
+  }
+
+  .ai-result.visible { display: block; }
+
+  .ai-result-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .ai-result-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .ai-result-text { color: #94a3b8; }
+
+  .spinner {
+    display: inline-block;
+    width: 14px; height: 14px;
+    border: 2px solid rgba(129,140,248,0.3);
+    border-top-color: var(--accent2);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+  }
+
+  /* CHECKLIST */
+  .checklist {
+    list-style: none;
+    margin: 1.25rem 0;
+  }
+
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .checklist li:last-child { border-bottom: none; }
+
+  .checklist li::before {
+    content: '○';
+    color: var(--accent);
+    font-size: 0.8rem;
+    margin-top: 0.2rem;
+    flex-shrink: 0;
+  }
+
+  /* STEPS */
+  .steps {
+    counter-reset: step;
+    list-style: none;
+    margin: 1.5rem 0;
+  }
+
+  .steps li {
+    counter-increment: step;
+    display: flex;
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .steps li::before {
+    content: counter(step, decimal-leading-zero);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--accent2);
+    min-width: 32px;
+    padding-top: 0.15rem;
+    flex-shrink: 0;
+  }
+
+  .steps li > div > strong {
+    display: block;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    color: #fff;
+    font-size: 0.95rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .steps li > div > span { font-size: 0.85rem; color: var(--muted); }
+
+  /* TABS */
+  .tabs { margin: 1.5rem 0; }
+
+  .tab-nav {
+    display: flex;
+    gap: 0.25rem;
+    background: var(--surface);
+    padding: 0.25rem;
+    border-radius: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 1.25rem;
+  }
+
+  .tab-btn {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    padding: 0.5rem 1rem;
+    border-radius: 7px;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .tab-btn.active {
+    background: var(--card);
+    color: var(--accent);
+    border: 1px solid var(--border);
+  }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* HIGHLIGHT BOX */
+  .highlight {
+    border-left: 3px solid var(--accent);
+    background: rgba(110,231,183,0.05);
+    padding: 1rem 1.25rem;
+    border-radius: 0 8px 8px 0;
+    margin: 1.25rem 0;
+    font-size: 0.9rem;
+  }
+
+  .highlight.purple {
+    border-color: var(--accent2);
+    background: rgba(129,140,248,0.05);
+  }
+
+  .highlight.pink {
+    border-color: var(--accent3);
+    background: rgba(244,114,182,0.05);
+  }
+
+  .highlight.orange {
+    border-color: var(--accent4);
+    background: rgba(251,146,60,0.05);
+  }
+
+  /* PILL TAGS */
+  .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0; }
+
+  .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 4px;
+    border: 1px solid;
+  }
+
+  .tag-green { color: var(--accent); border-color: rgba(110,231,183,0.3); background: rgba(110,231,183,0.07); }
+  .tag-purple { color: var(--accent2); border-color: rgba(129,140,248,0.3); background: rgba(129,140,248,0.07); }
+  .tag-pink { color: var(--accent3); border-color: rgba(244,114,182,0.3); background: rgba(244,114,182,0.07); }
+  .tag-orange { color: var(--accent4); border-color: rgba(251,146,60,0.3); background: rgba(251,146,60,0.07); }
+
+  /* TABLE */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.25rem 0;
+    font-size: 0.85rem;
+  }
+
+  .data-table th {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    padding: 0.75rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .data-table td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--muted);
+    vertical-align: top;
+  }
+
+  .data-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+  .data-table td strong { color: #fff; font-family: 'Syne', sans-serif; font-weight: 600; }
+
+  /* FOOTER */
+  footer {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: gap;
+    gap: 1rem;
+  }
+
+  .footer-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 0.9rem;
+    color: var(--accent);
+  }
+
+  .footer-note {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--dim);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  /* scrolled-into-view animation */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent2), transparent);
+    margin: 0 auto;
+    max-width: 880px;
+    opacity: 0.3;
+  }
+
+  /* STATUS */
+  .status-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    margin-bottom: 0.75rem;
+  }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+
+  /* RATING */
+  .effectiveness-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0.5rem 0;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .eff-bar {
+    flex: 1;
+    height: 4px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .eff-fill {
+    height: 100%;
+    border-radius: 4px;
+    background: var(--accent);
+  }
+  .eff-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    min-width: 70px;
+    color: #fff;
+  }
+  .eff-pct {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--accent);
+    min-width: 30px;
+    text-align: right;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">⚡ SWE JOB PLAYBOOK</span>
+  <a href="#strategy">Strategy</a>
+  <a href="#tools">Free Tools</a>
+  <a href="#resume">Resume</a>
+  <a href="#email">Cold Email</a>
+  <a href="#linkedin">LinkedIn</a>
+  <a href="#referral">Referral</a>
+  <a href="#hr">HR Outreach</a>
+  <a href="#generator">AI Generator</a>
+  <a href="#tracker">Tracker</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">Software Engineer Edition · 2025</div>
+  <h1>Land Your <span class="g1">Dream SWE</span><br>Job in <span class="g2">90 Days</span></h1>
+  <p class="hero-sub">A complete, battle-tested playbook covering every touchpoint — cold email, LinkedIn DMs, referrals, HR outreach, and AI-generated templates tailored for software engineers.</p>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-n">7</div><div class="stat-l">Channels Covered</div></div>
+    <div class="stat"><div class="stat-n">30+</div><div class="stat-l">Templates & Scripts</div></div>
+    <div class="stat"><div class="stat-n">100%</div><div class="stat-l">Free Tools Only</div></div>
+    <div class="stat"><div class="stat-n">AI</div><div class="stat-l">Personalized Content</div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- STRATEGY -->
+<section class="section reveal" id="strategy">
+  <div class="section-tag">Chapter 01</div>
+  <h2>Job Search Strategy</h2>
+  <p>Most SWEs apply randomly. Winners run a <em>multi-channel campaign</em> with clear targeting. Here's the ranked effectiveness of each channel:</p>
+
+  <div style="margin: 2rem 0;">
+    <div class="effectiveness-row"><span class="eff-label">Referrals</span><div class="eff-bar"><div class="eff-fill" style="width:85%"></div></div><span class="eff-pct">85%</span></div>
+    <div class="effectiveness-row"><span class="eff-label">HR Outreach</span><div class="eff-bar"><div class="eff-fill" style="width:62%; background: var(--accent2);"></div></div><span class="eff-pct">62%</span></div>
+    <div class="effectiveness-row"><span class="eff-label">Cold Email</span><div class="eff-bar"><div class="eff-fill" style="width:48%; background: var(--accent3);"></div></div><span class="eff-pct">48%</span></div>
+    <div class="effectiveness-row"><span class="eff-label">LinkedIn DM</span><div class="eff-bar"><div class="eff-fill" style="width:42%; background: var(--accent3);"></div></div><span class="eff-pct">42%</span></div>
+    <div class="effectiveness-row"><span class="eff-label">Job Boards</span><div class="eff-bar"><div class="eff-fill" style="width:22%; background: var(--accent4);"></div></div><span class="eff-pct">22%</span></div>
+    <div class="effectiveness-row"><span class="eff-label">Company Site</span><div class="eff-bar"><div class="eff-fill" style="width:18%; background: var(--accent4);"></div></div><span class="eff-pct">18%</span></div>
+  </div>
+
+  <div class="highlight">
+    <strong style="color: var(--accent); font-family: 'Syne', sans-serif;">Key insight:</strong> Referrals convert 4× better than cold job board applications. Spend 60% of your effort on referrals and direct outreach, 40% on applications.
+  </div>
+
+  <h3>The 90-Day Roadmap</h3>
+  <ol class="steps">
+    <li><div><strong>Week 1–2 — Foundation</strong><span>Update resume, LinkedIn, GitHub. Define target role/stack/companies. Set up tracking sheet.</span></div></li>
+    <li><div><strong>Week 3–4 — Signal Building</strong><span>Post 2 LinkedIn technical posts, open-source contribution, add projects. Activate warm network.</span></div></li>
+    <li><div><strong>Week 5–8 — Active Outreach</strong><span>5 referral asks/week, 5 cold emails/week, 3 HR contacts/week. Apply to 10 roles/week via job boards.</span></div></li>
+    <li><div><strong>Week 9–10 — Interview Grind</strong><span>DSA practice, system design prep, behavioral stories. Mock interviews with peers.</span></div></li>
+    <li><div><strong>Week 11–12 — Close & Negotiate</strong><span>Follow-ups, thank-you notes, offer evaluation, negotiation scripts.</span></div></li>
+  </ol>
+
+  <h3>Target Company Tiers</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">🏆</div>
+      <h4>Tier 1 — Dream (3–5)</h4>
+      <p>FAANG+ / top unicorns. Long shot but worth pursuing. Referral essential here.</p>
+      <div class="tags"><span class="tag tag-green">Google</span><span class="tag tag-green">Meta</span><span class="tag tag-green">Apple</span></div>
+    </div>
+    <div class="card">
+      <div class="card-icon">🎯</div>
+      <h4>Tier 2 — Target (10–15)</h4>
+      <p>Growth-stage startups, mid-size tech. High probability + great learning.</p>
+      <div class="tags"><span class="tag tag-purple">Series B/C</span><span class="tag tag-purple">Scale-ups</span></div>
+    </div>
+    <div class="card">
+      <div class="card-icon">🛡️</div>
+      <h4>Tier 3 — Safe (5–10)</h4>
+      <p>Established companies in non-tech industries. Reliable, often overlooked.</p>
+      <div class="tags"><span class="tag tag-orange">Fintech</span><span class="tag tag-orange">Healthcare</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FREE TOOLS -->
+<section class="section reveal" id="tools">
+  <div class="section-tag">Chapter 02</div>
+  <h2>Free Tools Arsenal</h2>
+  <p>Every tool here is 100% free or has a generous free tier. No paid tools needed.</p>
+
+  <div class="tabs">
+    <div class="tab-nav">
+      <button class="tab-btn active" onclick="switchTab(this, 'tools-find')">Job Finding</button>
+      <button class="tab-btn" onclick="switchTab(this, 'tools-resume')">Resume</button>
+      <button class="tab-btn" onclick="switchTab(this, 'tools-reach')">Outreach</button>
+      <button class="tab-btn" onclick="switchTab(this, 'tools-prep')">Interview Prep</button>
+      <button class="tab-btn" onclick="switchTab(this, 'tools-track')">Tracking</button>
+    </div>
+
+    <div id="tools-find" class="tab-panel active">
+      <div class="card-grid">
+        <div class="card"><div class="card-icon">🔍</div><h4>LinkedIn Jobs</h4><p>Set Easy Apply + email alerts. Filter by "Past 24 hours" for freshest listings.</p><a class="card-link" href="https://linkedin.com/jobs" target="_blank">→ linkedin.com/jobs</a></div>
+        <div class="card"><div class="card-icon">🚀</div><h4>Wellfound (AngelList)</h4><p>Best for startups. Shows salary, equity, and team size upfront.</p><a class="card-link" href="https://wellfound.com" target="_blank">→ wellfound.com</a></div>
+        <div class="card"><div class="card-icon">💼</div><h4>Levels.fyi Jobs</h4><p>Tech roles with verified compensation data. Target your salary range smartly.</p><a class="card-link" href="https://levels.fyi/jobs" target="_blank">→ levels.fyi/jobs</a></div>
+        <div class="card"><div class="card-icon">🐙</div><h4>GitHub Jobs Board</h4><p>Companies post directly. Often remote-first, dev-focused culture.</p><a class="card-link" href="https://github.com/explore" target="_blank">→ github.com</a></div>
+        <div class="card"><div class="card-icon">🎯</div><h4>Otta</h4><p>Curated tech jobs. Matches your skills and values. Less noise, higher quality.</p><a class="card-link" href="https://otta.com" target="_blank">→ otta.com</a></div>
+        <div class="card"><div class="card-icon">🏗️</div><h4>Y Combinator Jobs</h4><p>Direct access to YC companies. Founders often review apps personally.</p><a class="card-link" href="https://workatastartup.com" target="_blank">→ workatastartup.com</a></div>
+      </div>
+    </div>
+
+    <div id="tools-resume" class="tab-panel">
+      <div class="card-grid">
+        <div class="card"><div class="card-icon">📄</div><h4>Resumake.io</h4><p>Open-source resume builder with clean, ATS-friendly templates.</p><a class="card-link" href="https://resumake.io" target="_blank">→ resumake.io</a></div>
+        <div class="card"><div class="card-icon">✅</div><h4>Jobscan</h4><p>ATS match score. Paste job description → get keyword gap analysis. Free 5/month.</p><a class="card-link" href="https://jobscan.co" target="_blank">→ jobscan.co</a></div>
+        <div class="card"><div class="card-icon">🎨</div><h4>Canva Resume</h4><p>Visual resumes for design-adjacent roles. Not for ATS — use for portfolio PDF.</p><a class="card-link" href="https://canva.com/resumes" target="_blank">→ canva.com</a></div>
+        <div class="card"><div class="card-icon">📊</div><h4>JSON Resume</h4><p>Code your resume in JSON. Version-controlled. Export to 40+ themes.</p><a class="card-link" href="https://jsonresume.org" target="_blank">→ jsonresume.org</a></div>
+      </div>
+    </div>
+
+    <div id="tools-reach" class="tab-panel">
+      <div class="card-grid">
+        <div class="card"><div class="card-icon">🔗</div><h4>Hunter.io</h4><p>Find company email patterns. 25 free searches/month. Verify emails before sending.</p><a class="card-link" href="https://hunter.io" target="_blank">→ hunter.io</a></div>
+        <div class="card"><div class="card-icon">📧</div><h4>Streak (Gmail CRM)</h4><p>Track email opens, follow-up reminders. Pipeline view in Gmail. Free tier is plenty.</p><a class="card-link" href="https://streak.com" target="_blank">→ streak.com</a></div>
+        <div class="card"><div class="card-icon">👥</div><h4>LinkedIn Sales Nav (Free Trial)</h4><p>30-day trial for advanced search. Use it to build your outreach list fast.</p></div>
+        <div class="card"><div class="card-icon">🤝</div><h4>Lunchclub</h4><p>AI-matched networking calls. Great for warm introductions to people at target companies.</p><a class="card-link" href="https://lunchclub.com" target="_blank">→ lunchclub.com</a></div>
+      </div>
+    </div>
+
+    <div id="tools-prep" class="tab-panel">
+      <div class="card-grid">
+        <div class="card"><div class="card-icon">🧠</div><h4>NeetCode</h4><p>Curated DSA roadmap. Better structured than LeetCode alone. 150 key problems.</p><a class="card-link" href="https://neetcode.io" target="_blank">→ neetcode.io</a></div>
+        <div class="card"><div class="card-icon">🏗️</div><h4>Excalidraw</h4><p>Free system design diagramming. Practice drawing architectures for interviews.</p><a class="card-link" href="https://excalidraw.com" target="_blank">→ excalidraw.com</a></div>
+        <div class="card"><div class="card-icon">🎤</div><h4>Pramp</h4><p>Free peer-to-peer mock interviews. Schedule with other engineers globally.</p><a class="card-link" href="https://pramp.com" target="_blank">→ pramp.com</a></div>
+        <div class="card"><div class="card-icon">📚</div><h4>System Design Primer</h4><p>GitHub repo with 50k+ stars. Most comprehensive free system design resource.</p><a class="card-link" href="https://github.com/donnemartin/system-design-primer" target="_blank">→ github.com</a></div>
+      </div>
+    </div>
+
+    <div id="tools-track" class="tab-panel">
+      <div class="card-grid">
+        <div class="card"><div class="card-icon">📋</div><h4>Notion (Free)</h4><p>Build a job tracking database. Status columns, contacts, deadlines. Template below.</p><a class="card-link" href="https://notion.so" target="_blank">→ notion.so</a></div>
+        <div class="card"><div class="card-icon">📊</div><h4>Google Sheets</h4><p>Simple, fast tracking. Use the template in the Tracker section of this guide.</p></div>
+        <div class="card"><div class="card-icon">🎯</div><h4>Huntr</h4><p>Job hunt Kanban board. Chrome extension auto-imports listings. Free tier works well.</p><a class="card-link" href="https://huntr.co" target="_blank">→ huntr.co</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- RESUME -->
+<section class="section reveal" id="resume">
+  <div class="section-tag">Chapter 03</div>
+  <h2>SWE Resume Formula</h2>
+
+  <div class="highlight purple">
+    <strong style="color: var(--accent2); font-family: 'Syne', sans-serif;">The STAR-M format:</strong> Situation → Task → Action → Result → Metric. Every bullet must have a metric. Recruiters spend 7 seconds on first pass.
+  </div>
+
+  <h3>Bullet Formula</h3>
+  <div class="template-box">
+    <div class="template-header">
+      <span class="template-title">Resume Bullet Structure</span>
+    </div>
+    <div class="template-body"><span class="tstrong">Action verb</span> + <span class="tvar">[what you built/did]</span> + using <span class="tvar">[tech stack]</span> + which <span class="tvar">[outcome/impact]</span> + resulting in <span class="tvar">[metric: %, $, ms, users]</span>
+
+❌ BAD:  "Worked on backend services and improved performance"
+✅ GOOD: "Redesigned PostgreSQL query execution for the payments service,
+          reducing P99 latency from 420ms → 38ms (9× faster), enabling
+          4M daily transactions on a single node."
+
+❌ BAD:  "Built microservices using Java and Spring Boot"
+✅ GOOD: "Architected 6 domain-bounded microservices in Java/Spring Boot,
+          cutting monolith deploy cycles from 4 hours → 12 minutes and
+          reducing on-call incidents by 67% over 3 months."</div>
+  </div>
+
+  <h3>Resume Sections (Priority Order)</h3>
+  <ol class="steps">
+    <li><div><strong>Contact + Links</strong><span>Name, email, LinkedIn URL (vanity URL!), GitHub, portfolio site. No photo, no address.</span></div></li>
+    <li><div><strong>Technical Skills</strong><span>Group by category: Languages, Frameworks, Databases, Cloud/Infra, Tools. Don't list things you can't talk about.</span></div></li>
+    <li><div><strong>Experience</strong><span>Most recent first. 3–5 bullets per role, all with metrics. Use strong action verbs: Architected, Led, Reduced, Scaled, Shipped.</span></div></li>
+    <li><div><strong>Projects (if <5 YOE)</strong><span>2–3 projects with live links or GitHub. Include tech stack and impact.</span></div></li>
+    <li><div><strong>Education</strong><span>Degree, school, graduation year. Add relevant coursework only if recent grad.</span></div></li>
+  </ol>
+
+  <!-- AI Resume Generator -->
+  <div class="ai-box">
+    <h3>✨ AI Resume Bullet Generator</h3>
+    <p style="color: var(--muted); font-size: 0.9rem;">Describe what you built. Get STAR-M formatted resume bullets instantly.</p>
+    <div class="ai-controls">
+      <div class="ai-field">
+        <label>Your Role / Title</label>
+        <input type="text" id="rb-role" placeholder="e.g. Senior Backend Engineer" />
+      </div>
+      <div class="ai-field">
+        <label>Company Type</label>
+        <select id="rb-company">
+          <option>Early-stage startup</option>
+          <option>Growth-stage startup</option>
+          <option>Mid-size tech company</option>
+          <option>Large enterprise / FAANG</option>
+        </select>
+      </div>
+      <div class="ai-field full">
+        <label>What did you build or do? (be specific)</label>
+        <textarea id="rb-task" rows="3" placeholder="e.g. Built a real-time notification system using Kafka and Redis, serving 500k users. Reduced message delivery latency significantly..."></textarea>
+      </div>
+      <div class="ai-field">
+        <label>Tech Stack</label>
+        <input type="text" id="rb-stack" placeholder="e.g. Java, Spring Boot, Kafka, Redis, AWS" />
+      </div>
+      <div class="ai-field">
+        <label>Any metrics you recall?</label>
+        <input type="text" id="rb-metrics" placeholder="e.g. 60% latency reduction, 2M users" />
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="generateResumeBullets()">
+      <span id="rb-spinner" style="display:none" class="spinner"></span>
+      Generate 4 Resume Bullets
+    </button>
+    <div class="ai-result" id="rb-result">
+      <div class="ai-result-header">
+        <span class="ai-result-label">Generated Bullets</span>
+        <button class="btn-copy" onclick="copyResult('rb-result-text')">Copy</button>
+      </div>
+      <div class="ai-result-text" id="rb-result-text"></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EMAIL -->
+<section class="section reveal" id="email">
+  <div class="section-tag">Chapter 04</div>
+  <h2>Cold Email Playbook</h2>
+  <p>Cold email has a 48% conversion rate for interviews when done right. The key: <strong style="color:#fff">specificity + brevity + value</strong>.</p>
+
+  <h3>Email Anatomy</h3>
+  <div class="template-box">
+    <div class="template-header">
+      <span class="template-title">Subject Line Formula</span>
+      <button class="btn-copy" onclick="copyText('SWE @ [Company] — Quick question on [specific team/product]')">Copy</button>
+    </div>
+    <div class="template-body"><span class="tstrong">Subject:</span> SWE @ <span class="tvar">[Company]</span> — quick question on <span class="tvar">[specific product/team]</span>
+
+<span class="tstrong">Alternatives:</span>
+• "Admired your [specific blog post / open-source release] — exploring SWE roles"
+• "Fellow [language] engineer — interested in [team] at [Company]"
+• "Your [tech talk / conference talk] on [topic] + SWE question"</div>
+  </div>
+
+  <div class="template-box">
+    <div class="template-header">
+      <span class="template-title">Cold Email Template — Engineering Manager / Tech Lead</span>
+      <button class="btn-copy" onclick="copyEl('email-em')">Copy</button>
+    </div>
+    <div class="template-body" id="email-em">Hi <span class="tvar">[First Name]</span>,
+
+I came across your talk on <span class="tvar">[specific talk/post/project]</span> — the approach to <span class="tvar">[specific technical detail]</span> was something I hadn't seen framed that way before.
+
+I'm a software engineer with <span class="tvar">[X years]</span> of experience in <span class="tvar">[stack]</span>. Recently I <span class="tvar">[one specific achievement with metric]</span>.
+
+I noticed <span class="tvar">[Company]</span> is scaling the <span class="tvar">[team/product]</span> — this is exactly the kind of problem space I've been working in. I'd genuinely love to learn more about how the team approaches <span class="tvar">[specific challenge]</span>.
+
+Would you have 15 minutes for a quick call this week or next? Happy to share what I've been building.
+
+<span class="tvar">[Your Name]</span>
+<span class="tvar">[GitHub]</span> | <span class="tvar">[LinkedIn]</span> | <span class="tvar">[Portfolio]</span></div>
+  </div>
+
+  <div class="template-box">
+    <div class="template-header">
+      <span class="template-title">Cold Email Template — Recruiter / Talent Team</span>
+      <button class="btn-copy" onclick="copyEl('email-rec')">Copy</button>
+    </div>
+    <div class="template-body" id="email-rec">Hi <span class="tvar">[First Name]</span>,
+
+I'm a <span class="tvar">[role]</span> with <span class="tvar">[X years]</span> of experience building <span class="tvar">[domain: backend APIs / distributed systems / mobile apps]</span> in <span class="tvar">[stack]</span>.
+
+I've been following <span class="tvar">[Company]</span>'s work on <span class="tvar">[specific product/feature/news]</span> and I'm genuinely excited about the direction the engineering team is going.
+
+My recent highlights:
+• <span class="tvar">[Achievement 1 with metric]</span>
+• <span class="tvar">[Achievement 2 with metric]</span>
+• Open-source work: <span class="tvar">[link if relevant]</span>
+
+I'd love to explore whether there's a fit for a <span class="tvar">[role]</span> role on your team. Would you be open to a 15-minute call?
+
+<span class="tvar">[Name]</span> | <span class="tvar">[LinkedIn]</span> | <span class="tvar">[GitHub]</span></div>
+  </div>
+
+  <h3>Follow-Up Cadence</h3>
+  <div class="template-box">
+    <div class="template-header"><span class="template-title">Follow-Up #1 — Day 5</span></div>
+    <div class="template-body">Hi <span class="tvar">[Name]</span>, just bumping this up in case it got buried. Still very interested — let me know if timing works better next week.</div>
+  </div>
+  <div class="template-box">
+    <div class="template-header"><span class="template-title">Follow-Up #2 — Day 10 (Add Value)</span></div>
+    <div class="template-body">Hi <span class="tvar">[Name]</span>, sharing something relevant — I just published a writeup on <span class="tvar">[topic related to their product]</span>: <span class="tvar">[link]</span>. Still would love to connect briefly when you have bandwidth.</div>
+  </div>
+
+  <!-- AI Email Generator -->
+  <div class="ai-box">
+    <h3>✨ AI Cold Email Generator</h3>
+    <p style="color: var(--muted); font-size: 0.9rem;">Fill in your context and generate a personalized cold email.</p>
+    <div class="ai-controls">
+      <div class="ai-field">
+        <label>Target Company</label>
+        <input type="text" id="ce-company" placeholder="e.g. Stripe" />
+      </div>
+      <div class="ai-field">
+        <label>Recipient Type</label>
+        <select id="ce-recipient">
+          <option>Engineering Manager</option>
+          <option>Tech Lead / Staff Engineer</option>
+          <option>Recruiter / HR</option>
+          <option>CTO / VP Engineering (startup)</option>
+          <option>Software Engineer (for referral)</option>
+        </select>
+      </div>
+      <div class="ai-field">
+        <label>Your Stack / Specialization</label>
+        <input type="text" id="ce-stack" placeholder="e.g. Java, Spring Boot, Kafka, AWS" />
+      </div>
+      <div class="ai-field">
+        <label>Years of Experience</label>
+        <select id="ce-yoe">
+          <option>0–1 (New Grad / Intern)</option>
+          <option>1–3 (Junior)</option>
+          <option>3–6 (Mid-level)</option>
+          <option>6–10 (Senior)</option>
+          <option>10+ (Staff / Principal)</option>
+        </select>
+      </div>
+      <div class="ai-field full">
+        <label>Your Best Achievement (include numbers)</label>
+        <textarea id="ce-achievement" rows="2" placeholder="e.g. Led migration of monolith to microservices, reducing deploy time from 2hr to 10min, serving 5M users"></textarea>
+      </div>
+      <div class="ai-field full">
+        <label>Why this company? (specific reason)</label>
+        <textarea id="ce-why" rows="2" placeholder="e.g. Loved their blog post on distributed transactions, excited about their payments infra challenges"></textarea>
+      </div>
+    </div>
+    <button class="btn btn-accent" onclick="generateColdEmail()">
+      <span id="ce-spinner" style="display:none" class="spinner"></span>
+      Generate Cold Email
+    </button>
+    <div class="ai-result" id="ce-result">
+      <div class="ai-result-header">
+        <span class="ai-result-label">Generated Email</span>
+        <button class="btn-copy" onclick="copyResult('ce-result-text')">Copy</button>
+      </div>
+      <div class="ai-result-text" id="ce-result-text"></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- LINKEDIN -->
+<section class="section reveal" id="linkedin">
+  <div class="section-tag">Chapter 05</div>
+  <h2>LinkedIn Outreach System</h2>
+
+  <div class="highlight pink">
+    <strong style="color: var(--accent3); font-family: 'Syne', sans-serif;">LinkedIn DM rules:</strong> 300 characters in connection request note = your entire pitch. Use InMail (5 free/month) only for senior leaders. Warm > cold always.
+  </div>
+
+  <h3>Profile Optimization Checklist (Before Outreach)</h3>
+  <ul class="checklist">
+    <li>Headline: Role + stack + differentiator. NOT just your job title.</li>
+    <li>Example headline: "Backend Engineer | Java · Spring Boot · Kafka | Building high-throughput distributed systems"</li>
+    <li>Featured section: Pin your best project, GitHub, or a technical article</li>
+    <li>Open to Work: Enable for recruiters only (not visible to network) to avoid awkwardness</li>
+    <li>About section: 3 paragraphs — what you do, your proudest achievement, what you're looking for</li>
+    <li>Skills: Add 10+ relevant skills, reorder to show strongest first, get endorsements</li>
+    <li>Activity: Post at least 1 technical insight before starting outreach</li>
+  </ul>
+
+  <h3>Connection Request Notes (300 chars max)</h3>
+  <div class="template-box">
+    <div class="template-header"><span class="template-title">To a Software Engineer at Target Company</span><button class="btn-copy" onclick="copyEl('li-eng')">Copy</button></div>
+    <div class="template-body" id="li-eng">Hi <span class="tvar">[Name]</span>, fellow <span class="tvar">[stack]</span> engineer here — I've been following <span class="tvar">[Company]</span>'s engineering blog (loved the piece on <span class="tvar">[topic]</span>). Would love to connect and learn about your experience on the team!</div>
+  </div>
+
+  <div class="template-box">
+    <div class="template-header"><span class="template-title">To an Engineering Manager</span><button class="btn-copy" onclick="copyEl('li-em')">Copy</button></div>
+    <div class="template-body" id="li-em">Hi <span class="tvar">[Name]</span>, I'm a <span class="tvar">[role]</span> exploring new opportunities in <span class="tvar">[domain]</span>. <span class="tvar">[Company]</span>'s work on <span class="tvar">[specific product]</span> is exactly the kind of challenge I'm drawn to. Would love to connect!</div>
+  </div>
+
+  <div class="template-box">
+    <div class="template-header"><span class="template-title">After Connection is Accepted — Follow-Up DM</span><button class="btn-copy" onclick="copyEl('li-follow')">Copy</button></div>
+    <div class="template-body" id="li-follow">Thanks for connecting, <span class="tvar">[Name]</span>!
+
+I'm a <span class="tvar">[role]</span> with <span class="tvar">[X years]</span> in <span class="tvar">[stack/domain]</span>. I noticed <span class="tvar">[Company]</span> is hiring for <span class="tvar">[role]</span> — this looks like a strong match with my background (I recently <span class="tvar">[achievement]</span>).
+
+Would you be open to a 15-min chat, or happy to pass my profile to the right person? No pressure either way!
+
+Here's my GitHub: <span class="tvar">[link]</span></div>
+  </div>
+
+  <h3>LinkedIn Post Strategy (Build Inbound)</h3>
+  <p>Post 2× per week for 4 weeks before actively applying. Engineers who post get 3× more recruiter messages.</p>
+
+  <div class="card-grid">
+    <div class="card"><div class="card-icon">🔧</div><h4>Technical Deep Dive</h4><p>"Here's how I debugged a memory leak in production serving 2M users..." — Show your thinking process.</p></div>
+    <div class="card"><div class="card-icon">📖</div><h4>Lessons Learned</h4><p>"I made a costly architectural mistake. Here's what I'd do differently..." — Vulnerability + insight = virality.</p></div>
+    <div class="card"><div class="card-icon">🛠️</div><h4>Tool Review</h4><p>"After 6 months of Kafka in production, here's what no one tells you..." — Practical > theoretical.</p></div>
+    <div class="card"><div class="card-icon">🚀</div><h4>Open Availability Post</h4><p>"I'm exploring new SWE opportunities in [domain]. Here's what I've built..." — Pin this post.</p></div>
+  </div>
+
+  <!-- AI LinkedIn Generator -->
+  <div class="ai-box">
+    <h3>✨ AI LinkedIn Message Generator</h3>
+    <div class="ai-controls">
+      <div class="ai-field">
+        <label>Recipient Name</label>
+        <input type="text" id="li-name" placeholder="e.g. Sarah" />
+      </div>
+      <div class="ai-field">
+        <label>Message Type</label>
+        <select id="li-type">
+          <option>Connection request note (300 chars)</option>
+          <option>Follow-up DM after connecting</option>
+          <option>InMail to Engineering Manager</option>
+          <option>Asking for a referral (same company)</option>
+          <option>Availability post (for feed)</option>
+        </select>
+      </div>
+      <div class="ai-field">
+        <label>Target Company</label>
+        <input type="text" id="li-co" placeholder="e.g. Notion" />
+      </div>
+      <div class="ai-field">
+        <label>Your Role & Stack</label>
+        <input type="text" id="li-role" placeholder="e.g. Full-stack, React + Node.js" />
+      </div>
+      <div class="ai-field full">
+        <label>Specific hook (what do you know about them / their company?)</label>
+        <input type="text" id="li-hook" placeholder="e.g. I read their engineering blog post on edge caching" />
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="generateLinkedIn()">
+      <span id="li-spinner" style="display:none" class="spinner"></span>
+      Generate LinkedIn Message
+    </button>
+    <div class="ai-result" id="li-result">
+      <div class="ai-result-header">
+        <span class="ai-result-label">Generated Message</span>
+        <button class="btn-copy" onclick="copyResult('li-result-text')">Copy</button>
+      </div>
+      <div class="ai-result-text" id="li-result-text"></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- REFERRAL -->
+<section class="section reveal" id="referral">
+  <div class="section-tag">Chapter 06</div>
+  <h2>Referral System</h2>
+  <p>Referrals are the highest-ROI job search activity. A referred candidate is <strong style="color:#fff">4× more likely</strong> to get an interview and skips the ATS entirely.</p>
+
+  <h3>How to Find Referrers</h3>
+  <ol class="steps">
+    <li><div><strong>LinkedIn People Search</strong><span>Search "[Company Name]" + "Software Engineer" → Sort by Connections. 2nd-degree = warm ask.</span></div></li>
+    <li><div><strong>Alumni Network</strong><span>Filter by your university. Alumni are 3× more likely to respond positively.</span></div></li>
+    <li><div><strong>GitHub Contributors</strong><span>Find engineers via the company's open-source repos. Message them with a specific technical point.</span></div></li>
+    <li><div><strong>Meetup / Discord Communities</strong><span>Tech meetups, Discord servers for specific stacks. Build rapport before asking.</span></div></li>
+    <li><div><strong>Mutual Connections</strong><span>Ask your LinkedIn network for a warm intro. "Do you know anyone at X?" converts better.</span></div></li>
+  </ol>
+
+  <h3>Referral Ask Templates</h3>
+  <div class="template-box">
+    <div class="template-header"><span class="template-title">Referral Ask — Warm Contact (You Know Them)</span><button class="btn-copy" onclick="copyEl('ref-warm')">Copy</button></div>
+    <div class="template-body" id="ref-warm">Hey <span class="tvar">[Name]</span>!
+
+Hope you're doing well. I saw <span class="tvar">[Company]</span> is hiring for a <span class="tvar">[Role]</span> and I'm really excited about it — the work on <span class="tvar">[specific product]</span> is exactly the space I've been building in.
+
+I know this is a big ask, but would you be comfortable referring me or pointing me to the right person on your team? I'm happy to share my resume and any context that makes it easy for you.
+
+No pressure at all if the timing isn't right — totally understand!
+
+<span class="tvar">[Resume link / GitHub]</span></div>
+  </div>
+
+  <div class="template-box">
+    <div class="template-header"><span class="template-title">Referral Ask — Cold (Stranger at Target Company)</span><button class="btn-copy" onclick="copyEl('ref-cold')">Copy</button></div>
+    <div class="template-body" id="ref-cold">Hi <span class="tvar">[Name]</span>,
+
+I noticed you're a <span class="tvar">[role]</span> at <span class="tvar">[Company]</span> — I've been following the engineering team's work and I'm genuinely excited about what you're building, especially <span class="tvar">[specific detail]</span>.
+
+I'm a <span class="tvar">[role]</span> with <span class="tvar">[X years]</span> in <span class="tvar">[stack]</span>. Here's something relevant I built: <span class="tvar">[project link]</span>.
+
+If you're open to it, I'd love to apply through your referral. Many companies offer referral bonuses, so it could be mutually beneficial! Even a quick "go apply to this posting" note from you would make a real difference.
+
+Happy to share my full resume if helpful. Thanks either way!
+
+<span class="tvar">[Name]</span></div>
+  </div>
+
+  <div class="highlight">
+    <strong style="color: var(--accent); font-family: 'Syne', sans-serif;">Pro tip:</strong> Make the referral EASY for them. Send your resume, the exact job posting URL, and a 2-sentence summary of why you're a fit. The less work they do, the higher your conversion.
+  </div>
+
+  <!-- AI Referral Generator -->
+  <div class="ai-box">
+    <h3>✨ AI Referral Message Generator</h3>
+    <div class="ai-controls">
+      <div class="ai-field">
+        <label>Their Name</label>
+        <input type="text" id="ref-name" placeholder="e.g. Alex" />
+      </div>
+      <div class="ai-field">
+        <label>Relationship</label>
+        <select id="ref-rel">
+          <option>Complete stranger (cold)</option>
+          <option>LinkedIn connection (weak tie)</option>
+          <option>Met at a meetup/event</option>
+          <option>University alumni</option>
+          <option>Former colleague</option>
+          <option>Friend / close contact</option>
+        </select>
+      </div>
+      <div class="ai-field">
+        <label>Target Company & Role</label>
+        <input type="text" id="ref-job" placeholder="e.g. Stripe — Senior Backend Engineer" />
+      </div>
+      <div class="ai-field">
+        <label>Your Stack</label>
+        <input type="text" id="ref-stack" placeholder="e.g. Go, gRPC, PostgreSQL, GCP" />
+      </div>
+      <div class="ai-field full">
+        <label>Your strongest qualification for this role</label>
+        <textarea id="ref-qual" rows="2" placeholder="e.g. Built payment processing system handling $50M/month in transactions using Go and gRPC"></textarea>
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="generateReferral()">
+      <span id="ref-spinner" style="display:none" class="spinner"></span>
+      Generate Referral Message
+    </button>
+    <div class="ai-result" id="ref-result">
+      <div class="ai-result-header">
+        <span class="ai-result-label">Generated Message</span>
+        <button class="btn-copy" onclick="copyResult('ref-result-text')">Copy</button>
+      </div>
+      <div class="ai-result-text" id="ref-result-text"></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- HR OUTREACH -->
+<section class="section reveal" id="hr">
+  <div class="section-tag">Chapter 07</div>
+  <h2>HR & Recruiter Outreach</h2>
+
+  <div class="highlight orange">
+    <strong style="color: var(--accent4); font-family: 'Syne', sans-serif;">Recruiter psychology:</strong> They care about one thing — can you make them look good? Show you match the role, you're serious, and you won't waste their time.
+  </div>
+
+  <h3>Find the Right Recruiter</h3>
+  <ul class="checklist">
+    <li>LinkedIn: Search "[Company] Technical Recruiter" or "Engineering Recruiter"</li>
+    <li>Company careers page often lists recruiting team members</li>
+    <li>Use Hunter.io to find email: usually firstname.lastname@company.com</li>
+    <li>Look for "Talent Partner" or "Talent Acquisition" titles for mid-size companies</li>
+    <li>For startups, email the CEO/CTO directly — they often review all engineering apps</li>
+  </ul>
+
+  <h3>HR Outreach Templates</h3>
+  <div class="template-box">
+    <div class="template-header"><span class="template-title">Subject: Applied for [Role] — Additional Context</span><button class="btn-copy" onclick="copyEl('hr-applied')">Copy</button></div>
+    <div class="template-body" id="hr-applied">Hi <span class="tvar">[Recruiter Name]</span>,
+
+I recently applied for the <span class="tvar">[Role]</span> position (<span class="tvar">[job ID if available]</span>) and wanted to reach out directly to express my strong interest.
+
+Quick snapshot:
+• <span class="tvar">[X years]</span> in <span class="tvar">[primary stack]</span>
+• Most relevant experience: <span class="tvar">[specific achievement matching job requirements]</span>
+• Open-source / portfolio: <span class="tvar">[link]</span>
+
+I'm particularly excited about <span class="tvar">[Company]</span>'s work on <span class="tvar">[specific product/challenge]</span> — this aligns closely with what I've been building at <span class="tvar">[current/recent employer]</span>.
+
+Happy to provide any additional information. Looking forward to potentially connecting!
+
+<span class="tvar">[Name]</span>
+<span class="tvar">[LinkedIn]</span> | <span class="tvar">[GitHub]</span></div>
+  </div>
+
+  <div class="template-box">
+    <div class="template-header"><span class="template-title">Cold Outreach — Haven't Applied Yet</span><button class="btn-copy" onclick="copyEl('hr-cold')">Copy</button></div>
+    <div class="template-body" id="hr-cold">Hi <span class="tvar">[Name]</span>,
+
+I'm a <span class="tvar">[role]</span> with <span class="tvar">[X years]</span> specializing in <span class="tvar">[domain]</span>. I've been following <span class="tvar">[Company]</span> for a while and I'm very interested in contributing to your engineering team.
+
+My background:
+• Stack: <span class="tvar">[languages, frameworks, infra]</span>
+• Scale: <span class="tvar">[volume — users/data/transactions you've worked with]</span>
+• Key win: <span class="tvar">[best metric-backed achievement]</span>
+
+I'm exploring <span class="tvar">[role type]</span> roles. Does this sound like a fit for any current or upcoming openings on your team?
+
+<span class="tvar">[Name]</span> | <span class="tvar">[resume link]</span> | <span class="tvar">[LinkedIn]</span></div>
+  </div>
+
+  <h3>Post-Interview Thank You</h3>
+  <div class="template-box">
+    <div class="template-header"><span class="template-title">Thank You Note — Within 24 Hours</span><button class="btn-copy" onclick="copyEl('hr-thanks')">Copy</button></div>
+    <div class="template-body" id="hr-thanks">Hi <span class="tvar">[Interviewer Name]</span>,
+
+Thank you for taking the time to speak with me today about the <span class="tvar">[role]</span> position.
+
+I really enjoyed our conversation about <span class="tvar">[specific topic discussed — e.g., how you handle schema migrations at scale]</span>. It reinforced my excitement about the team and the technical challenges ahead.
+
+I wanted to add one thought I didn't get to fully express: <span class="tvar">[brief follow-up point that strengthens your candidacy]</span>.
+
+I remain very enthusiastic about the opportunity and I'm happy to answer any follow-up questions.
+
+<span class="tvar">[Name]</span></div>
+  </div>
+
+  <!-- AI HR Generator -->
+  <div class="ai-box">
+    <h3>✨ AI HR Outreach Generator</h3>
+    <div class="ai-controls">
+      <div class="ai-field">
+        <label>HR / Recruiter Name</label>
+        <input type="text" id="hr-rname" placeholder="e.g. Jennifer" />
+      </div>
+      <div class="ai-field">
+        <label>Message Purpose</label>
+        <select id="hr-purpose">
+          <option>Cold outreach (haven't applied)</option>
+          <option>Follow-up after applying</option>
+          <option>Post-interview thank you</option>
+          <option>Follow-up after no response (10+ days)</option>
+          <option>Decline offer gracefully</option>
+        </select>
+      </div>
+      <div class="ai-field">
+        <label>Company Name</label>
+        <input type="text" id="hr-company" placeholder="e.g. Datadog" />
+      </div>
+      <div class="ai-field">
+        <label>Target Role</label>
+        <input type="text" id="hr-role" placeholder="e.g. Senior Software Engineer - Platform" />
+      </div>
+      <div class="ai-field">
+        <label>Your Experience Level</label>
+        <select id="hr-exp">
+          <option>New Grad (0–1 yr)</option>
+          <option>Junior (1–3 yr)</option>
+          <option>Mid-level (3–6 yr)</option>
+          <option>Senior (6–10 yr)</option>
+          <option>Staff / Principal (10+ yr)</option>
+        </select>
+      </div>
+      <div class="ai-field">
+        <label>Key Achievement</label>
+        <input type="text" id="hr-ach" placeholder="e.g. Reduced infra cost by 40% via autoscaling changes" />
+      </div>
+    </div>
+    <button class="btn btn-accent" onclick="generateHR()">
+      <span id="hr-spinner" style="display:none" class="spinner"></span>
+      Generate HR Message
+    </button>
+    <div class="ai-result" id="hr-result">
+      <div class="ai-result-header">
+        <span class="ai-result-label">Generated Message</span>
+        <button class="btn-copy" onclick="copyResult('hr-result-text')">Copy</button>
+      </div>
+      <div class="ai-result-text" id="hr-result-text"></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- MASTER AI GENERATOR -->
+<section class="section reveal" id="generator">
+  <div class="section-tag">Chapter 08</div>
+  <h2>Master Prompt Generator</h2>
+  <p>Generate the perfect Claude prompt to create any job search content — calibrated for the current 2025 SWE market.</p>
+
+  <div class="ai-box" style="border-color: var(--accent3);">
+    <h3 style="color: var(--accent3);">🎯 Build Your Custom Prompt</h3>
+    <p style="color: var(--muted); font-size: 0.9rem;">Tell the generator what content you need and it produces an expert-level prompt you can use in Claude, ChatGPT, or any AI tool.</p>
+
+    <div class="ai-controls">
+      <div class="ai-field">
+        <label>Content Type Needed</label>
+        <select id="mp-type">
+          <option>Full job application email</option>
+          <option>Cover letter (yes, some companies still want them)</option>
+          <option>LinkedIn profile About section</option>
+          <option>LinkedIn availability post (job-seeking)</option>
+          <option>Personal pitch / elevator speech</option>
+          <option>Salary negotiation counter-offer email</option>
+          <option>Offer decline email</option>
+          <option>Interview prep story (STAR format)</option>
+          <option>Cold outreach sequence (3 emails)</option>
+          <option>GitHub/portfolio bio</option>
+        </select>
+      </div>
+      <div class="ai-field">
+        <label>Your Current Role</label>
+        <input type="text" id="mp-current" placeholder="e.g. Mid-level Backend Engineer at a fintech startup" />
+      </div>
+      <div class="ai-field">
+        <label>Target Role / Company Type</label>
+        <input type="text" id="mp-target" placeholder="e.g. Senior SWE at a Series B developer tools company" />
+      </div>
+      <div class="ai-field">
+        <label>Primary Stack</label>
+        <input type="text" id="mp-stack" placeholder="e.g. Python, FastAPI, PostgreSQL, Kubernetes, GCP" />
+      </div>
+      <div class="ai-field full">
+        <label>Any specific constraints or requirements?</label>
+        <input type="text" id="mp-constraints" placeholder="e.g. Emphasize distributed systems, downplay mobile experience, mention open-source contributions" />
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="generateMasterPrompt()" style="background: var(--accent3); color: #1a0010;">
+      <span id="mp-spinner" style="display:none" class="spinner"></span>
+      Generate Expert Prompt
+    </button>
+    <div class="ai-result" id="mp-result">
+      <div class="ai-result-header">
+        <span class="ai-result-label" style="color: var(--accent3);">Your Custom Prompt</span>
+        <button class="btn-copy" onclick="copyResult('mp-result-text')">Copy Prompt</button>
+      </div>
+      <div class="ai-result-text" id="mp-result-text"></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TRACKER -->
+<section class="section reveal" id="tracker">
+  <div class="section-tag">Chapter 09</div>
+  <h2>Application Tracker</h2>
+  <p>The recommended tracking columns for your job search. Copy this to Notion, Sheets, or Huntr.</p>
+
+  <div style="overflow-x: auto;">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Column</th>
+          <th>What to track</th>
+          <th>Why</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Company</strong></td><td>Name + link to careers page</td><td>Quick access for follow-up</td></tr>
+        <tr><td><strong>Role</strong></td><td>Exact job title + JD link</td><td>JD disappears after you apply</td></tr>
+        <tr><td><strong>Status</strong></td><td>Applied / Screening / Technical / Offer / Rejected</td><td>See your funnel clearly</td></tr>
+        <tr><td><strong>Applied Date</strong></td><td>When you submitted</td><td>Know when to follow up</td></tr>
+        <tr><td><strong>Channel</strong></td><td>Job board / Referral / Cold email / LinkedIn</td><td>Track what channels work</td></tr>
+        <tr><td><strong>Contact</strong></td><td>Recruiter / EM name + LinkedIn</td><td>Personalized follow-ups</td></tr>
+        <tr><td><strong>Salary Range</strong></td><td>Posted range or Levels.fyi estimate</td><td>Negotiation baseline</td></tr>
+        <tr><td><strong>Resume Version</strong></td><td>Which tailored version you sent</td><td>A/B test what works</td></tr>
+        <tr><td><strong>Next Action</strong></td><td>Follow-up date + what to say</td><td>Never drop the ball</td></tr>
+        <tr><td><strong>Notes</strong></td><td>Interview topics, gut feeling, company red flags</td><td>Informed decisions</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Weekly Targets</h3>
+  <div class="card-grid">
+    <div class="card"><div class="card-icon">📨</div><h4>10 Applications</h4><p>Via job boards. Use Easy Apply to speed this up. Quality > quantity for dream roles.</p></div>
+    <div class="card"><div class="card-icon">✉️</div><h4>5 Cold Emails</h4><p>To EMs or recruiters at target companies. Highly personalized. 1 company = 1 email.</p></div>
+    <div class="card"><div class="card-icon">🤝</div><h4>5 Referral Asks</h4><p>LinkedIn + alumni. Make each ask specific and easy to fulfill.</p></div>
+    <div class="card"><div class="card-icon">💬</div><h4>1 LinkedIn Post</h4><p>Technical insight or availability signal. Build inbound over time.</p></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- NEGOTIATION -->
+<section class="section reveal">
+  <div class="section-tag">Chapter 10</div>
+  <h2>Negotiation Scripts</h2>
+
+  <div class="highlight purple">
+    <strong style="color: var(--accent2); font-family: 'Syne', sans-serif;">Rule #1:</strong> Never give a number first. Always respond to an offer with enthusiasm + a counter. The first offer is never the final offer. Average SWEs who negotiate gain $15–25K.
+  </div>
+
+  <div class="template-box">
+    <div class="template-header"><span class="template-title">Verbal — When Asked "What's Your Salary Expectation?"</span></div>
+    <div class="template-body">I'm focused on finding the right fit, so I'm keeping my expectations flexible. Could you share the budgeted range for this role? I want to make sure we're in the same ballpark before going further.</div>
+  </div>
+
+  <div class="template-box">
+    <div class="template-header"><span class="template-title">Counter-Offer Email</span><button class="btn-copy" onclick="copyEl('neg-counter')">Copy</button></div>
+    <div class="template-body" id="neg-counter">Hi <span class="tvar">[Recruiter Name]</span>,
+
+Thank you so much for the offer — I'm genuinely excited about joining the <span class="tvar">[Company]</span> team. After reviewing the details, I'd like to discuss the compensation.
+
+Based on my research on Levels.fyi, Glassdoor, and comparable offers I'm currently holding, the market rate for a <span class="tvar">[role]</span> with my background in <span class="tvar">[specific skills]</span> at companies like <span class="tvar">[Company]</span> is closer to <span class="tvar">[$X]</span>.
+
+Would you be able to bring the base to <span class="tvar">[$X]</span>? I'm committed to this role and this team — I just want to make sure we start on the right foot.
+
+Looking forward to your thoughts!
+
+<span class="tvar">[Name]</span></div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">⚡ SWE JOB PLAYBOOK</div>
+  <div class="footer-note">AI-powered · 2025 · Built for Software Engineers</div>
+</footer>
+
+<script>
+// ── TAB SYSTEM ──────────────────────────────────────────
+function switchTab(btn, panelId) {
+  const nav = btn.parentElement;
+  nav.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const container = nav.parentElement;
+  container.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById(panelId).classList.add('active');
+}
+
+// ── COPY HELPERS ─────────────────────────────────────────
+function copyText(text) {
+  navigator.clipboard.writeText(text).then(() => showCopied());
+}
+function copyEl(id) {
+  const el = document.getElementById(id);
+  navigator.clipboard.writeText(el.innerText).then(() => showCopied());
+}
+function copyResult(id) {
+  const el = document.getElementById(id);
+  navigator.clipboard.writeText(el.innerText).then(() => showCopied());
+}
+function showCopied() {
+  const toast = document.createElement('div');
+  toast.textContent = '✓ Copied!';
+  Object.assign(toast.style, {
+    position: 'fixed', bottom: '24px', right: '24px',
+    background: '#6ee7b7', color: '#0a0a0f',
+    padding: '10px 20px', borderRadius: '8px',
+    fontFamily: "'JetBrains Mono', monospace", fontSize: '0.8rem',
+    fontWeight: '600', zIndex: '9999',
+    animation: 'fadeUp 0.2s ease'
+  });
+  document.body.appendChild(toast);
+  setTimeout(() => toast.remove(), 2000);
+}
+
+// ── SCROLL REVEAL ─────────────────────────────────────────
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ── AI API HELPER ─────────────────────────────────────────
+async function callClaude(prompt, systemPrompt = '') {
+  const messages = [{ role: 'user', content: prompt }];
+  const body = {
+    model: 'claude-sonnet-4-20250514',
+    max_tokens: 1000,
+    messages
+  };
+  if (systemPrompt) body.system = systemPrompt;
+
+  const res = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  });
+  const data = await res.json();
+  return data.content?.[0]?.text || 'Error generating content. Please try again.';
+}
+
+function setLoading(spinnerId, btnEl, loading) {
+  const spinner = document.getElementById(spinnerId);
+  spinner.style.display = loading ? 'inline-block' : 'none';
+  btnEl.disabled = loading;
+}
+
+function showResult(resultId, textId, text) {
+  const result = document.getElementById(resultId);
+  const textEl = document.getElementById(textId);
+  textEl.textContent = text;
+  result.classList.add('visible');
+  result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+// ── RESUME BULLETS ────────────────────────────────────────
+async function generateResumeBullets() {
+  const role = document.getElementById('rb-role').value;
+  const company = document.getElementById('rb-company').value;
+  const task = document.getElementById('rb-task').value;
+  const stack = document.getElementById('rb-stack').value;
+  const metrics = document.getElementById('rb-metrics').value;
+  if (!task) { alert('Please describe what you built or did.'); return; }
+
+  const btn = event.currentTarget;
+  setLoading('rb-spinner', btn, true);
+
+  const prompt = `You are an expert technical resume writer for FAANG and top-tier tech companies.
+
+Generate exactly 4 STRONG resume bullets for a software engineer using the STAR-M format (Situation/Task → Action → Result → Metric). 
+
+Context:
+- Role: ${role || 'Software Engineer'}
+- Company type: ${company}
+- What they did: ${task}
+- Tech stack: ${stack || 'various technologies'}
+- Available metrics: ${metrics || 'estimate plausible metrics if not provided'}
+
+Rules:
+1. Start every bullet with a powerful action verb (Architected, Engineered, Led, Reduced, Scaled, Shipped, Optimized, Designed, Built, Spearheaded)
+2. Include specific technical details from the stack
+3. Every bullet MUST have a quantified outcome (%, x faster, ms, users, $, hours saved)
+4. Each bullet must be 1–2 lines, no longer
+5. Show scope and impact, not just tasks
+6. Make metrics specific and credible (don't use round numbers)
+
+Format: Output ONLY the 4 bullets, each starting with •, no other text.`;
+
+  try {
+    const result = await callClaude(prompt);
+    showResult('rb-result', 'rb-result-text', result);
+  } catch(e) {
+    showResult('rb-result', 'rb-result-text', 'Error: ' + e.message);
+  }
+  setLoading('rb-spinner', btn, false);
+}
+
+// ── COLD EMAIL ────────────────────────────────────────────
+async function generateColdEmail() {
+  const company = document.getElementById('ce-company').value;
+  const recipient = document.getElementById('ce-recipient').value;
+  const stack = document.getElementById('ce-stack').value;
+  const yoe = document.getElementById('ce-yoe').value;
+  const achievement = document.getElementById('ce-achievement').value;
+  const why = document.getElementById('ce-why').value;
+  if (!company || !achievement) { alert('Please fill in Company and Achievement fields.'); return; }
+
+  const btn = event.currentTarget;
+  setLoading('ce-spinner', btn, true);
+
+  const prompt = `Write a highly personalized, compelling cold email from a software engineer to a ${recipient} at ${company}.
+
+Engineer profile:
+- Experience: ${yoe}
+- Tech stack: ${stack || 'full-stack'}
+- Best achievement: ${achievement}
+- Why this company: ${why || 'passionate about their technical challenges'}
+
+Requirements:
+- Subject line: specific, intriguing, not generic
+- Opening: reference something specific about the company/recipient (not just "I love your company")
+- Body: one sentence about who you are, one achievement with a metric, one specific reason you're excited about this company
+- CTA: soft ask for 15-min call, no pressure
+- Closing: links placeholder (GitHub, LinkedIn)
+- Total length: under 180 words
+- Tone: confident but not arrogant, genuine curiosity, peer-to-peer not begging
+
+Format: Start with "Subject: [subject line]" then a blank line then the email body.`;
+
+  try {
+    const result = await callClaude(prompt);
+    showResult('ce-result', 'ce-result-text', result);
+  } catch(e) {
+    showResult('ce-result', 'ce-result-text', 'Error: ' + e.message);
+  }
+  setLoading('ce-spinner', btn, false);
+}
+
+// ── LINKEDIN ──────────────────────────────────────────────
+async function generateLinkedIn() {
+  const name = document.getElementById('li-name').value;
+  const type = document.getElementById('li-type').value;
+  const company = document.getElementById('li-co').value;
+  const role = document.getElementById('li-role').value;
+  const hook = document.getElementById('li-hook').value;
+
+  const btn = event.currentTarget;
+  setLoading('li-spinner', btn, true);
+
+  const prompt = `Write a LinkedIn message for a software engineer.
+
+Message type: ${type}
+Recipient name: ${name || '[Name]'}
+Target company: ${company || '[Company]'}
+Engineer's role/stack: ${role || 'Software Engineer'}
+Specific hook / reason for reaching out: ${hook || 'interested in their work'}
+
+Guidelines:
+- If connection request note: STRICT 300 character limit, punchy, specific, ends with curiosity
+- If follow-up DM: casual, warm, 100–150 words, specific ask, easy for them to say yes
+- If InMail: 200 words max, lead with value, clear CTA
+- If referral ask: make it EASY for them, include what you need them to do, mention referral bonus tactfully
+- If availability post: write a compelling LinkedIn post (200–250 words) that shows expertise + availability without sounding desperate
+
+Be genuine, human, specific. No corporate-speak. No "I hope this message finds you well."
+Output ONLY the message text (+ "POST:" prefix if it's a LinkedIn post).`;
+
+  try {
+    const result = await callClaude(prompt);
+    showResult('li-result', 'li-result-text', result);
+  } catch(e) {
+    showResult('li-result', 'li-result-text', 'Error: ' + e.message);
+  }
+  setLoading('li-spinner', btn, false);
+}
+
+// ── REFERRAL ──────────────────────────────────────────────
+async function generateReferral() {
+  const name = document.getElementById('ref-name').value;
+  const rel = document.getElementById('ref-rel').value;
+  const job = document.getElementById('ref-job').value;
+  const stack = document.getElementById('ref-stack').value;
+  const qual = document.getElementById('ref-qual').value;
+
+  const btn = event.currentTarget;
+  setLoading('ref-spinner', btn, true);
+
+  const prompt = `Write a referral request message from a software engineer.
+
+Context:
+- Recipient name: ${name || '[Name]'}
+- Relationship: ${rel}
+- Target role: ${job || 'Software Engineer'}
+- Engineer's stack: ${stack || 'full-stack'}
+- Key qualification: ${qual || 'strong relevant experience'}
+
+Tone calibration by relationship:
+- Complete stranger → professional, brief, make it clearly mutually beneficial (mention referral bonus naturally)
+- Weak LinkedIn connection → friendly, short, easy yes
+- Alumni → warm shared identity, leverage that bond
+- Former colleague → personal, direct, remind of shared work
+- Friend → casual, direct, honest about needing help
+
+Rules:
+- Make the ask EASY — tell them exactly what you need
+- Show WHY you're a good fit in 1–2 sentences
+- Offer to send resume + job link so they do minimal work
+- Don't be desperate or overly effusive
+- Under 150 words (except former colleague/friend can be longer)
+
+Output only the message.`;
+
+  try {
+    const result = await callClaude(prompt);
+    showResult('ref-result', 'ref-result-text', result);
+  } catch(e) {
+    showResult('ref-result', 'ref-result-text', 'Error: ' + e.message);
+  }
+  setLoading('ref-spinner', btn, false);
+}
+
+// ── HR OUTREACH ───────────────────────────────────────────
+async function generateHR() {
+  const rname = document.getElementById('hr-rname').value;
+  const purpose = document.getElementById('hr-purpose').value;
+  const company = document.getElementById('hr-company').value;
+  const role = document.getElementById('hr-role').value;
+  const exp = document.getElementById('hr-exp').value;
+  const ach = document.getElementById('hr-ach').value;
+
+  const btn = event.currentTarget;
+  setLoading('hr-spinner', btn, true);
+
+  const prompt = `Write a ${purpose} for a software engineer reaching out to an HR/recruiter.
+
+Context:
+- Recruiter name: ${rname || '[Recruiter Name]'}
+- Company: ${company || '[Company]'}
+- Role: ${role || 'Software Engineer'}
+- Engineer experience: ${exp}
+- Key achievement: ${ach || 'strong technical background'}
+- Purpose: ${purpose}
+
+Style requirements:
+- Professional but human, not stiff corporate language
+- Recruiter-friendly: lead with their benefit (finding great candidates), not your benefit
+- Be specific about the role — show you read it
+- Include one compelling achievement with a metric
+- Clear next step / CTA at the end
+- If thank you: mention one specific topic from the interview, add a reinforcing thought
+- If follow-up after no response: gentle, no guilt-tripping, add a new piece of value
+- Subject line + email body format
+
+Output format: Start with "Subject: [subject]" then email body. Under 200 words total.`;
+
+  try {
+    const result = await callClaude(prompt);
+    showResult('hr-result', 'hr-result-text', result);
+  } catch(e) {
+    showResult('hr-result', 'hr-result-text', 'Error: ' + e.message);
+  }
+  setLoading('hr-spinner', btn, false);
+}
+
+// ── MASTER PROMPT GENERATOR ───────────────────────────────
+async function generateMasterPrompt() {
+  const type = document.getElementById('mp-type').value;
+  const current = document.getElementById('mp-current').value;
+  const target = document.getElementById('mp-target').value;
+  const stack = document.getElementById('mp-stack').value;
+  const constraints = document.getElementById('mp-constraints').value;
+
+  const btn = event.currentTarget;
+  setLoading('mp-spinner', btn, true);
+
+  const prompt = `You are a prompt engineering expert specializing in job search content for software engineers in the 2025 tech market.
+
+Generate an expert-level, highly detailed AI prompt that will produce perfect "${type}" content.
+
+Engineer context:
+- Current situation: ${current || 'experienced software engineer'}
+- Target: ${target || 'senior SWE role at a top tech company'}
+- Stack: ${stack || 'modern backend/full-stack'}
+- Constraints: ${constraints || 'none'}
+
+The generated prompt must:
+1. Include a detailed system role for the AI
+2. Specify the EXACT format and structure of output
+3. Include tone, length, and style parameters
+4. Reference 2025 tech market realities (competitive market, ATS systems, remote/hybrid, AI-augmented work)
+5. Include examples of good vs bad output within the prompt itself
+6. Be immediately usable — the user just fills in [BRACKETS] with their info
+
+Output ONLY the ready-to-use prompt, starting with "You are..." or "Act as...". Make it comprehensive — this should be 300–500 words so it produces outstanding output.`;
+
+  try {
+    const result = await callClaude(prompt);
+    showResult('mp-result', 'mp-result-text', result);
+  } catch(e) {
+    showResult('mp-result', 'mp-result-text', 'Error: ' + e.message);
+  }
+  setLoading('mp-spinner', btn, false);
+}
+</script>
+</body>
+</html>
